@@ -1,0 +1,12 @@
+name = "sagasu-proxy"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# The domain you registered in the Sagasu console
+SITE_ID = "your-store.com"
+# Every origin your storefront is served from, comma-separated
+ALLOWED_ORIGINS = "https://your-store.com,https://your-store.myshopify.com"
+
+# Set the key as a secret, never here:
+#   npx wrangler secret put SAGASU_API_KEY

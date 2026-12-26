@@ -1,0 +1,33 @@
+{% comment %}
+  Sagasu probe for Shopify themes.
+  1. Save this file as snippets/sagasu-probe.liquid
+  2. Replace the two values below
+  3. In layout/theme.liquid, render the snippet named sagasu-probe just before the closing body tag
+     (see the README for the exact line)
+  Shopify serves checkout and customer-account pages from other layouts, so the probe does not load there.
+{% endcomment %}
+<script
+  defer
+  src="https://sagasu.ai/sdk/probe.js"
+  data-site-id="your-store.com"
+  data-endpoint="https://sagasu-proxy.YOUR-SUBDOMAIN.workers.dev"
+  data-lang="en"
+  data-preset="shopify"
+></script>
+<script>
+  // Outcome events let Sagasu check its predictions against what visitors actually did.
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (form && form.getAttribute && (form.getAttribute('action') || '').indexOf('/cart/add') !== -1) {
+      window.Sagasu && window.Sagasu.trackEvent('add_to_cart');
+    }
+  }, true);
+
+  // Example only: read the scores and decide what to show. Nothing is shown by default.
+  window.addEventListener('sagasu:predict', function (e) {
+    var s = e.detail.scores || {};
+    if (s.will_leave_immediately >= 0.6 && s.will_visit_cart_or_checkout >= 0.15) {
+      // Open your own popup, chat prompt, or A/B test here.
+    }
+  });
+</script>
