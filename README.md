@@ -8,6 +8,8 @@ Working examples for [Sagasu](https://sagasu.ai/?utm_source=github&utm_medium=re
 | [`shopify-worker/`](shopify-worker) | Cloudflare Worker proxy plus a theme snippet for Shopify stores |
 | [`skills/sagasu/`](skills/sagasu) | Agent Skill (`SKILL.md`) for Claude Code, Cursor and other assistants that load skills |
 
+Try it first: the [demo store](https://sagasu.ai/demo?utm_source=github&utm_medium=readme&utm_campaign=sagasu_starters&utm_content=demo_link) shows live probabilities as you browse, with no sign-up.
+
 ## How the pieces fit
 
 ```
