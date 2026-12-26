@@ -26,10 +26,12 @@ Wrangler prints the Worker URL, for example `https://sagasu-proxy.<your-subdomai
 4. In `layout/theme.liquid`, add this line just before `</body>`:
 
 ```liquid
-{% render 'sagasu-probe' %}
+{% unless request.page_type contains 'customers' %}
+  {% render 'sagasu-probe' %}
+{% endunless %}
 ```
 
-Checkout and customer-account pages use other layouts, so the probe does not load there.
+The guard keeps the probe off login, register and account pages, which classic customer accounts render through this layout. Checkout runs outside the theme, so the probe never loads there.
 
 ## 3. Check it
 

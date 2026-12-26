@@ -10,7 +10,7 @@ export async function POST(req: Request) {
 
   // Same-origin only: a browser on another site cannot spend your quota.
   const origin = req.headers.get('origin')
-  if (origin && new URL(origin).host !== req.headers.get('host')) {
+  if (origin && origin !== `https://${req.headers.get('host')}` && origin !== `http://${req.headers.get('host')}`) {
     return Response.json({ error: 'Forbidden origin' }, { status: 403 })
   }
 

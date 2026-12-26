@@ -2,9 +2,9 @@
   Sagasu probe for Shopify themes.
   1. Save this file as snippets/sagasu-probe.liquid
   2. Replace the two values below
-  3. In layout/theme.liquid, render the snippet named sagasu-probe just before the closing body tag
-     (see the README for the exact line)
-  Shopify serves checkout and customer-account pages from other layouts, so the probe does not load there.
+  3. In layout/theme.liquid, render the snippet named sagasu-probe just before the closing body tag,
+     inside the guard shown in the README so it stays off customer-account pages
+  Checkout runs outside the theme, so the probe never loads there.
 {% endcomment %}
 <script
   defer
